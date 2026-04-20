@@ -1,0 +1,71 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Rich dark gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.dashboard-wrapper {
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    letter-spacing: 1.5px;
+}
+
+/* The Square Box Grid */
+.box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two boxes per row */
+    gap: 30px;
+    width: 500px; /* Fixed width to keep them as squares */
+}
+
+/* Square Box Details */
+.dashboard-box {
+    aspect-ratio: 1 / 1; /* Forces the box to be a perfect square */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); /* Glassmorphism effect */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Large Font and Icon Size */
+.dashboard-box i {
+    font-size: 3.5rem; /* Very large icon */
+    margin-bottom: 15px;
+}
+
+.dashboard-box span {
+    font-size: 1.6rem; /* Large, bold font size */
+    font-weight: bold;
+}
+
+/* Hover Effects for Realism */
+.dashboard-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Unique accents for each box */
+.add-btn:hover { border-color: #00d2ff; }
+.view-btn:hover { border-color: #9d50bb; }
+.pay-btn:hover { border-color: #27ae60; }
+.undo-btn:hover { border-color: #e74c3c; }

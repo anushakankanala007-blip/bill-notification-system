@@ -1,0 +1,24 @@
+<h2>Pending Bills</h2>
+<table border="1">
+    <tr><th>Name</th><th>Amount</th><th>Due Date</th></tr>
+    {% for bill in bills %}
+    <tr id="row-{{ loop.index }}">
+        <td>{{ bill.name }}</td>
+        <td>${{ bill.amount }}</td>
+        <td>{{ bill.date }}</td>
+    </tr>
+    <script>
+        // Step 7: Numerical Date Comparison [15, 19]
+        var dueDate = new Date("{{ bill.date }}").getTime();
+        var today = new Date().setHours(0,0,0,0); // Compare date only
+
+        if (dueDate <= today) {
+            // Step 12: Color-coding for urgency
+            document.getElementById("row-{{ loop.index }}").style.backgroundColor = "red";
+            alert("ALERT: Bill for {{ bill.name }} is due!");
+        }
+    </script>
+    {% endfor %}
+</table>
+<br><a href="/dashboard">Back</a>
+

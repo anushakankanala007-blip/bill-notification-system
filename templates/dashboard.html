@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Management Dashboard</title>
+    <!-- Linking the specific dashboard CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <!-- Creative Icons for the boxes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <h1>Financial Control Center</h1>
+        <div class="box-grid">
+            <!-- Box 1: Add Bill (Enqueue) -->
+            <a href="{{ url_for('add_bill') }}" class="dashboard-box add-btn">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Add Bill</span>
+            </a>
+
+            <!-- Box 2: View Bills (Display List) -->
+            <a href="{{ url_for('view_bills') }}" class="dashboard-box view-btn">
+                <i class="fas fa-list-ol"></i>
+                <span>View Bills</span>
+            </a>
+
+            <!-- Box 3: Pay Bill (Dequeue) -->
+            <a href="{{ url_for('pay_bill') }}" class="dashboard-box pay-btn">
+                <i class="fas fa-check-circle"></i>
+                <span>Pay Next</span>
+            </a>
+
+            <!-- Box 4: Undo Action (Stack Pop) -->
+            <a href="{{ url_for('undo') }}" class="dashboard-box undo-btn">
+                <i class="fas fa-undo"></i>
+                <span>Undo Last</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

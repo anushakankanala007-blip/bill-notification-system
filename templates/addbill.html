@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <h2>Add Client Bill</h2>
+    <form method="POST">
+        <input type="text" name="card_name" placeholder="Bill Name (e.g. Visa)" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+        <input type="date" name="due_date" required>
+        <button type="submit">Submit to Queue</button>
+    </form>
+    <br><a href="/dashboard">Back</a>
+</div>
+4. Stable View Table (templates/view_bills.html)
+This page uses the getTime() method for numerical date comparison to trigger the User Alerts module
+,
+.
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <h2>Bill Registry</h2>
+    <table border="1" style="width: 100%;">
+        {% for bill in bills %}
+        <tr id="row-{{ loop.index }}">
+            <td>{{ bill.name }}</td>
+            <td>${{ bill.amount }}</td>
+            <td>{{ bill.date }}</td>
+        </tr>
+        <script>
+            // Module 3: User Alerts using getTime() [11]
+            var dueDate = new Date("{{ bill.date }}").getTime();
+            var today = new Date().setHours(0,0,0,0);
+
+            if (dueDate <= today) {
+                // Apply Yellow Urgency Highlight [10]
+                document.getElementById("row-{{ loop.index }}").classList.add("urgent-row");
+                alert("Attention: Bill for {{ bill.name }} is due!");
+            }
+        </script>
+        {% endfor %}
+    </table>
+    <br><a href="/dashboard">Back to Dashboard</a>
+</div>
